@@ -39,7 +39,7 @@ const post = defineCollection({
 });
 
 const work = defineCollection({
-	loader: glob({ base: "./src/content/work", pattern: "**/*.{md,mdx}" }),
+	loader: glob({ base: "./content/works", pattern: "**/*.{md,mdx}" }),
 	schema: ({ image }) =>
 		baseSchema.extend({
 			description: z.string(),

@@ -1,11 +1,19 @@
 ---
-import { type CollectionEntry, getCollection } from "astro:content";
+import { type CollectionEntry } from "astro:content";
 import PostPreview from "@/components/blog/PostPreview.astro";
-import Note from "@/components/note/Note.astro";
 import SocialList from "@/components/SocialList.astro";
+import WorkPreview from "@/components/blog/WorkPreview.astro";
 import { getAllPosts } from "@/data/post";
 import PageLayout from "@/layouts/Base.astro";
 import { collectionDateSort } from "@/utils/date";
+import { getAllWorks } from "@/data/work";
+
+// Work
+const MAX_WORKS = 4;
+const allWorks = await getAllWorks();
+const latestWorks = allWorks
+	.sort((a, b) => (a.data.order ?? 1) - (b.data.order ?? 1))
+	.slice(0, MAX_WORKS);
 
 // Posts
 const MAX_POSTS = 10;
@@ -14,19 +22,19 @@ const allPostsByDate = allPosts.sort(collectionDateSort) as CollectionEntry<"pos
 const latestPosts = allPostsByDate.slice(0, MAX_POSTS);
 
 // Pinned Posts, set to a max of 3;
-const MAX_PINNED_POSTS = 3;
-const pinnedPosts = allPostsByDate
-	.values()
-	.filter((p) => p.data.pinned)
-	.take(MAX_PINNED_POSTS)
-	.toArray();
+// const MAX_PINNED_POSTS = 3;
+// const pinnedPosts = allPostsByDate
+// 	.values()
+// 	.filter((p) => p.data.pinned)
+// 	.take(MAX_PINNED_POSTS)
+// 	.toArray();
 
 // Notes, set to a max of 5
-const MAX_NOTES = 5;
-const allNotes = await getCollection("note");
-const latestNotes = allNotes
-	.sort(collectionDateSort)
-	.slice(0, MAX_NOTES) as CollectionEntry<"note">[];
+// const MAX_NOTES = 5;
+// const allNotes = await getCollection("note");
+// const latestNotes = allNotes
+// 	.sort(collectionDateSort)
+// 	.slice(0, MAX_NOTES) as CollectionEntry<"note">[];
 ---
 
 <PageLayout meta={{ title: "Home" }}>
@@ -42,51 +50,75 @@ const latestNotes = allNotes
 			fields of music tech, education, climate, and Long COVID research, though I'm open to solving
 			interesting problems if the fit is right.
 		</p>
-		<p>Contact me here.</p>
+		<p>
+			<a href="mailto:1xkfkucil@mozmail.com">Contact me here</a>.
+		</p>
 		<p class="flex">
 			<SocialList text="Follow me on" />
 		</p>
 	</section>
-	{
-		pinnedPosts.length > 0 && (
-			<section class="mt-16">
-				<h2 class="title mb-6 text-xl">Pinned Posts</h2>
-				<ul class="space-y-4" role="list">
-					{pinnedPosts.map((p) => (
-						<li class="grid gap-1 sm:grid-cols-[auto_1fr]">
-							<PostPreview post={p} />
-						</li>
-					))}
-				</ul>
-			</section>
-		)
-	}
-	<section class="mt-16">
-		<h2 class="title text-accent mb-6 text-xl"><a href="/posts/">Posts</a></h2>
-		<ul class="space-y-4" role="list">
-			{
-				latestPosts.map((p) => (
+	{latestWorks.length > 0 && (
+		<section class="mt-16">
+			<h2 class="title text-accent mb-6 text-xl">
+				<a href="/works/">Works</a>
+			</h2>
+			<ul class="space-y-4" role="list">
+				{latestWorks.map((work) => (
+					<li class="grid gap-1">
+						<WorkPreview work={work} withDesc />
+					</li>
+				))}
+			</ul>
+		</section>
+	)}
+	<!-- {pinnedPosts.length > 0 && (
+		<section class="mt-16">
+			<h2 class="title mb-6 text-xl">Pinned Posts</h2>
+			<ul class="space-y-4" role="list">
+				{pinnedPosts.map((p) => (
 					<li class="grid gap-1 sm:grid-cols-[auto_1fr]">
 						<PostPreview post={p} />
 					</li>
-				))
-			}
+				))}
+			</ul>
+		</section>
+	)} -->
+	<!-- {pinnedPosts.length > 0 && (
+		<section class="mt-16">
+			<h2 class="title mb-6 text-xl">Pinned Posts</h2>
+			<ul class="space-y-4" role="list">
+				{pinnedPosts.map((p) => (
+					<li class="grid gap-1 sm:grid-cols-[auto_1fr]">
+						<PostPreview post={p} />
+					</li>
+				))}
+			</ul>
+		</section>
+	)} -->
+	<section class="mt-16">
+		<h2 class="title text-accent mb-6 text-xl">
+			<a href="/posts/">Posts</a>
+		</h2>
+		<ul class="space-y-4" role="list">
+			{latestPosts.map((p) => (
+				<li class="grid gap-1 sm:grid-cols-[auto_1fr]">
+					<PostPreview post={p} />
+				</li>
+			))}
 		</ul>
 	</section>
-	{
-		latestNotes.length > 0 && (
-			<section class="mt-16">
-				<h2 class="title text-accent mb-6 text-xl">
-					<a href="/notes/">Notes</a>
-				</h2>
-				<ul class="space-y-6" role="list">
-					{latestNotes.map((note) => (
-						<li>
-							<Note note={note} as="h3" isPreview />
-						</li>
-					))}
-				</ul>
-			</section>
-		)
-	}
+	<!-- {latestNotes.length > 0 && (
+		<section class="mt-16">
+			<h2 class="title text-accent mb-6 text-xl">
+				<a href="/notes/">Notes</a>
+			</h2>
+			<ul class="space-y-6" role="list">
+				{latestNotes.map((note) => (
+					<li>
+						<Note note={note} as="h3" isPreview />
+					</li>
+				))}
+			</ul>
+		</section>
+	)} -->
 </PageLayout>
