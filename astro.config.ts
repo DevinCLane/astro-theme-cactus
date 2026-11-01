@@ -10,6 +10,7 @@ import robotsTxt from "astro-robots-txt";
 import webmanifest from "astro-webmanifest";
 import { satteriAdmonitionsPlugin } from "./src/plugins/admonitions";
 import { satteriGithubCardPlugin } from "./src/plugins/github-cards";
+import { satteriLinkCardPlugin } from "./src/plugins/link-cards";
 import {
 	satteriAutolinkHeadingsPlugin,
 	satteriExternalLinksPlugin,
@@ -81,6 +82,7 @@ export default defineConfig({
 				satteriUnwrapImagesPlugin(),
 				satteriReadingTimePlugin(),
 				satteriGithubCardPlugin(),
+				satteriLinkCardPlugin(),
 				satteriAdmonitionsPlugin(),
 			],
 			hastPlugins: [

@@ -20,7 +20,7 @@ const { Content } = await render(work);
 ---
 
 <BaseLayout meta={{ title: work.data.title, description: work.data.description }}>
-	<article class="prose prose-sm prose-headings:font-semibold prose-headings:text-accent-2">
+	<article class="prose prose-headings:font-semibold prose-headings:text-accent-2">
 		<h1>{work.data.title}</h1>
 		<p>{work.data.description}</p>
 		<Content />

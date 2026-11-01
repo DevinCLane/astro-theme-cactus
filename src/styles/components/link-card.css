@@ -1,0 +1,27 @@
+.link-card {
+	@apply my-6 overflow-hidden rounded-md bg-global-text/5;
+
+	.link-card-anchor {
+		@apply flex min-h-24 items-stretch gap-4 no-underline;
+	}
+
+	.link-card-image:not([hidden]) {
+		@apply w-32 flex-none object-cover;
+	}
+
+	.link-card-content {
+		@apply flex min-w-0 flex-1 flex-col justify-center gap-1 px-4 py-3;
+	}
+
+	.link-card-title {
+		@apply line-clamp-2 font-bold text-global-text;
+	}
+
+	.link-card-description {
+		@apply line-clamp-2 text-sm leading-snug text-global-text/75;
+	}
+
+	.link-card-host {
+		@apply mt-1 text-xs text-global-text/60;
+	}
+}
