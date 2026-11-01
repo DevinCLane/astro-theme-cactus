@@ -1,19 +1,20 @@
 ---
 import type { CollectionEntry } from "astro:content";
-import type { HTMLTag, Polymorphic } from "astro/types";
 
-type Props<Tag extends HTMLTag> = Polymorphic<{ as: Tag }> & {
+type Props = {
 	work: CollectionEntry<"work">;
 	withDesc?: boolean;
 };
 
-const { as: Tag = "div", work, withDesc = false } = Astro.props;
+const { work, withDesc = false } = Astro.props;
 ---
 
-<Tag>
+<article>
 	{work.data.draft && <span class="text-red-500">(Draft) </span>}
-	<a class="cactus-link" href={`/works/${work.id}/`}>
-		{work.data.title}
-	</a>
-</Tag>
-{withDesc && <q class="line-clamp-3 italic">{work.data.description}</q>}
+	<h3 class="title text-lg">
+		<a class="cactus-link" href={`/works/${work.id}/`}>
+			{work.data.title}
+		</a>
+	</h3>
+	{withDesc && <p class="line-clamp-3">{work.data.description}</p>}
+</article>
