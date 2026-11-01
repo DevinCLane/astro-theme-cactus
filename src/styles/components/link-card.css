@@ -1,20 +1,24 @@
 .link-card {
-	@apply my-6 overflow-hidden rounded-md bg-global-text/5;
+	@apply my-6 rounded-md bg-global-text/5 px-4 py-3;
 
 	.link-card-anchor {
-		@apply flex min-h-24 items-stretch gap-4 no-underline;
+		@apply relative flex items-center gap-4 no-underline;
 	}
 
 	.link-card-image:not([hidden]) {
-		@apply w-32 flex-none object-cover;
+		@apply my-1 ms-1 h-24 w-32 flex-none rounded-sm object-contain;
 	}
 
 	.link-card-content {
-		@apply flex min-w-0 flex-1 flex-col justify-center gap-1 px-4 py-3;
+		@apply flex min-w-0 flex-1 flex-col justify-center gap-1;
 	}
 
 	.link-card-title {
 		@apply line-clamp-2 font-bold text-global-text;
+
+		&:after {
+			@apply absolute inset-0 content-[''];
+		}
 	}
 
 	.link-card-description {
