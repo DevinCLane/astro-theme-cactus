@@ -37,19 +37,19 @@ export const menuLinks: { path: string; title: string }[] = [
 	{
 		path: "/",
 		title: "Home",
-	},
-	{
-		path: "/about/",
-		title: "About",
+  },
+  {
+    path: "/works",
+    title: "Works"
 	},
 	{
 		path: "/posts/",
 		title: "Blog",
-	},
-	{
-		path: "/notes/",
-		title: "Notes",
-	},
+  },
+  {
+		path: "/about/",
+		title: "About",
+	}
 ];
 
 // https://expressive-code.com/reference/configuration/
