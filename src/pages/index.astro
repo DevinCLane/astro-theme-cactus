@@ -51,7 +51,10 @@ const latestPosts = allPostsByDate.slice(0, MAX_POSTS);
 			interesting problems if the fit is right.
 		</p>
 		<p>
-			<a href="mailto:1xkfkucil@mozmail.com">Contact me here</a>.
+			<a class="cactus-link" href="mailto:1xkfkucil@mozmail.com">
+				Contact me here
+			</a>
+			.
 		</p>
 		<p class="flex">
 			<SocialList text="Follow me on" />
@@ -60,7 +63,9 @@ const latestPosts = allPostsByDate.slice(0, MAX_POSTS);
 	{latestWorks.length > 0 && (
 		<section class="mt-16">
 			<h2 class="title text-accent mb-6 text-xl">
-				<a href="/works/">Works</a>
+				<a class="cactus-link" href="/works/">
+					Works
+				</a>
 			</h2>
 			<ul class="space-y-4" role="list">
 				{latestWorks.map((work) => (
@@ -97,7 +102,9 @@ const latestPosts = allPostsByDate.slice(0, MAX_POSTS);
 	)} -->
 	<section class="mt-16">
 		<h2 class="title text-accent mb-6 text-xl">
-			<a href="/posts/">Posts</a>
+			<a class="cactus-link" href="/posts/">
+				Posts
+			</a>
 		</h2>
 		<ul class="space-y-4" role="list">
 			{latestPosts.map((p) => (

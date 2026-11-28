@@ -126,7 +126,13 @@
 	@import "./components/link-card.css";
 
 	.cactus-link {
-		@apply hover:decoration-link underline underline-offset-2 hover:decoration-2;
+		@apply underline decoration-current underline-offset-2 transition-[color,text-decoration-color,text-decoration-thickness] hover:text-link hover:decoration-link hover:decoration-2;
+	}
+
+	/* Shared, high-contrast keyboard focus indicator for every link treatment. */
+	.cactus-link,
+	.link-focus {
+		@apply focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-link;
 	}
 
 	.title {
