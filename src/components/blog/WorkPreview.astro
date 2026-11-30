@@ -1,5 +1,6 @@
 ---
 import type { CollectionEntry } from "astro:content";
+import { getContentSlug } from "@/utils/contentSlug";
 
 type Props = {
 	work: CollectionEntry<"work">;
@@ -12,7 +13,7 @@ const { work, withDesc = false } = Astro.props;
 <article>
 	{work.data.draft && <span class="text-red-500">(Draft) </span>}
 	<h3 class="title text-lg">
-		<a class="cactus-link" href={`/works/${work.id}/`}>
+		<a class="cactus-link" href={`/works/${getContentSlug(work.id)}/`}>
 			{work.data.title}
 		</a>
 	</h3>

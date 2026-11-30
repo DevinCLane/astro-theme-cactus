@@ -1,11 +1,15 @@
 ---
 title: "COVID-19 DALYs Simulator"
-description: "Interactive scientific data visualization web app built with React, TypeScript, and Vite."
+description: "Interactive web app that helps policymakers explore how public health interventions could reduce the long-term burden of COVID-19"
 coverImage:
   src: "./dalys.png"
-  alt: "Astro build wallpaper"
+  alt: "COVID-19 DALYs Simulator"
 order: 1
 ---
+
+## Context
+
+At the University of California, San Francisco, I built an interactive web application that translates a five-year epidemiological model into scenarios policymakers can explore—showing how interventions such as HEPA filtration could reduce COVID-19’s disease burden, measured in disability-adjusted life years (DALYs).
 
 [PolyBio](https://polybio.org/) is one of the leading research organizations working towards a cure for Long COVID (and other infection-associated chronic illnesses such as ME/CFS).
 

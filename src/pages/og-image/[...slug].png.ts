@@ -1,9 +1,10 @@
 import type { APIContext, InferGetStaticPropsType } from "astro";
 import satori, { type SatoriOptions } from "satori";
 import sharp from "sharp";
-import MirandaSans from "@/assets/fonts/miranda-sans-latin-400-normal.woff"
-import MirandaSansBold from "@/assets/fonts/miranda-sans-latin-700-normal.woff"
+import MirandaSans from "@/assets/fonts/miranda-sans-latin-400-normal.woff";
+import MirandaSansBold from "@/assets/fonts/miranda-sans-latin-700-normal.woff";
 import { getAllPosts } from "@/data/post";
+import { getContentSlug } from "@/utils/contentSlug";
 import { getFormattedDate } from "@/utils/date";
 import { readCache, writeToCache } from "./_cacheUtil";
 import { ogMarkup } from "./_ogMarkup";
@@ -60,7 +61,7 @@ export async function getStaticPaths() {
 		.values()
 		.filter(({ data }) => !data.ogImage)
 		.map((post) => ({
-			params: { slug: post.id },
+			params: { slug: getContentSlug(post.id) },
 			props: {
 				pubDate: post.data.updatedDate ?? post.data.publishDate,
 				title: post.data.title,

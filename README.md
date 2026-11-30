@@ -95,7 +95,7 @@ Replace pnpm with your choice of npm / yarn
   - social-card.png - used as the default og:image
 - Modify file `src/styles/global.css` with your own light and dark styles, and customise [Tailwind's theme settings](https://tailwindcss.com/docs/theme#customizing-your-theme).
 - Edit social links in `src/components/SocialList.astro` to add/replace your media profile. Icons can be found @ [icones.js.org](https://icones.js.org/), per [Astro Icon's instructions](https://www.astroicon.dev/guides/customization/#find-an-icon-set).
-- Create/edit posts & notes for your blog within `src/content/post/` & `src/content/note/` with .md/mdx file(s). See [below](#adding-posts-notes-and-tags) for more details.
+- Create/edit posts, works, and notes within `content/posts/`, `content/works/`, and `content/notes/` with .md/mdx files. Posts and works can be organized in nested folders; their folder paths appear in the URL, except that `index.md` maps to its containing folder and a file named after its parent folder doesn't repeat that folder in the URL.
   - Read [this post](http://astro-cactus.chriswilliams.dev/posts/webmentions/) for adding webmentions to your site.
   - Add any custom Tag pages for related blog posts in `/src/content/tag/`, ensuring that the file name is the same as the tag.
 - OG Image:
@@ -114,7 +114,7 @@ If you have a template repository, you can add this template as a remote, [as di
 
 This theme uses [Content Collections](https://docs.astro.build/en/guides/content-collections/) to organise local Markdown and MDX files, as well as type-checking frontmatter with a schema -> `src/content.config.ts`.
 
-Adding a post/note/tag is as simple as adding your .md(x) files to either `src/content/post`, `src/content/note`, and `src/content/tag` folders, the filename of which will be used as the slug/url.
+Add posts, works, notes, and tags as .md(x) files in `content/posts`, `content/works`, `content/notes`, and `content/tags`. Nested folders are supported for posts and works and are reflected in their URLs. A nested `index.md` uses its folder as the URL, and when a Markdown filename matches its parent folder, that name appears only once. For example, `content/works/long-covid-dalys/long-covid-dalys.md` is served at `/works/long-covid-dalys/`.
 
 The Tag collection allows you to override the content for generated tag pages. For example the template includes `src/content/tag/test.md` which overrides the content shown in `your-domain.com/tags/test`.
 

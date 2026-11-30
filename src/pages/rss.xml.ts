@@ -1,6 +1,7 @@
 import rss from "@astrojs/rss";
 import { getAllPosts } from "@/data/post";
 import { siteConfig } from "@/site.config";
+import { getContentSlug } from "@/utils/contentSlug";
 
 export const GET = async () => {
 	const posts = await getAllPosts();
@@ -13,7 +14,7 @@ export const GET = async () => {
 			title: post.data.title,
 			description: post.data.description,
 			pubDate: post.data.publishDate,
-			link: `posts/${post.id}/`,
+			link: `posts/${getContentSlug(post.id)}/`,
 		})),
 	});
 };
